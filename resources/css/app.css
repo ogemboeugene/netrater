@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom NetRator Styles */
+.netrater-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.netrater-card {
+    @apply bg-white rounded-lg shadow-lg p-6 border border-gray-200;
+}
+
+.netrater-btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200;
+}
+
+.netrater-btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition duration-200;
+}
+
+.netrater-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+/* WiFi Signal Strength Indicator */
+.wifi-signal {
+    @apply inline-flex items-center;
+}
+
+.wifi-signal .bar {
+    @apply bg-gray-300 mr-1;
+    width: 3px;
+    border-radius: 1px;
+}
+
+.wifi-signal .bar.active {
+    @apply bg-green-500;
+}
+
+.wifi-signal .bar:nth-child(1) { height: 8px; }
+.wifi-signal .bar:nth-child(2) { height: 12px; }
+.wifi-signal .bar:nth-child(3) { height: 16px; }
+.wifi-signal .bar:nth-child(4) { height: 20px; }
+
+/* Status Badges */
+.status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.status-badge.online {
+    @apply bg-green-100 text-green-800;
+}
+
+.status-badge.offline {
+    @apply bg-red-100 text-red-800;
+}
+
+.status-badge.active {
+    @apply bg-blue-100 text-blue-800;
+}
+
+.status-badge.expired {
+    @apply bg-yellow-100 text-yellow-800;
+}
+
+.status-badge.pending {
+    @apply bg-gray-100 text-gray-800;
+}
+
+.status-badge.completed {
+    @apply bg-green-100 text-green-800;
+}
+
+.status-badge.failed {
+    @apply bg-red-100 text-red-800;
+}
+
+/* Data Usage Progress Bar */
+.data-progress {
+    @apply w-full bg-gray-200 rounded-full h-2.5;
+}
+
+.data-progress-bar {
+    @apply h-2.5 rounded-full transition-all duration-300;
+}
+
+.data-progress-bar.low {
+    @apply bg-green-600;
+}
+
+.data-progress-bar.medium {
+    @apply bg-yellow-600;
+}
+
+.data-progress-bar.high {
+    @apply bg-red-600;
+}
+
+/* Loading Spinner */
+.spinner {
+    @apply inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    @apply netrater-card hover:shadow-xl transition-shadow duration-200;
+}
+
+.dashboard-card-icon {
+    @apply inline-flex items-center justify-center w-12 h-12 rounded-lg text-white;
+}
+
+.dashboard-card-icon.revenue {
+    @apply bg-green-500;
+}
+
+.dashboard-card-icon.users {
+    @apply bg-blue-500;
+}
+
+.dashboard-card-icon.sessions {
+    @apply bg-purple-500;
+}
+
+.dashboard-card-icon.devices {
+    @apply bg-orange-500;
+}
+
+/* Captive Portal Styles */
+.portal-container {
+    @apply min-h-screen flex items-center justify-center netrater-gradient;
+}
+
+.portal-card {
+    @apply bg-white rounded-xl shadow-2xl p-8 w-full max-w-md mx-4;
+}
+
+.portal-logo {
+    @apply text-center mb-8;
+}
+
+.portal-logo h1 {
+    @apply text-3xl font-bold text-gray-800 mb-2;
+}
+
+.portal-logo p {
+    @apply text-gray-600;
+}
+
+/* Package Cards */
+.package-card {
+    @apply netrater-card hover:shadow-xl transition-all duration-200 cursor-pointer border-2 border-transparent;
+}
+
+.package-card:hover {
+    @apply border-blue-500;
+}
+
+.package-card.selected {
+    @apply border-blue-500 bg-blue-50;
+}
+
+.package-price {
+    @apply text-3xl font-bold text-blue-600;
+}
+
+.package-features li {
+    @apply flex items-center text-gray-600 mb-2;
+}
+
+.package-features svg {
+    @apply w-4 h-4 text-green-500 mr-2;
+}
+
+/* Responsive Tables */
+.responsive-table {
+    @apply overflow-x-auto shadow-lg rounded-lg;
+}
+
+.responsive-table table {
+    @apply min-w-full bg-white;
+}
+
+.responsive-table th {
+    @apply px-6 py-3 border-b-2 border-gray-300 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider;
+}
+
+.responsive-table td {
+    @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900 border-b border-gray-200;
+}
+
+.responsive-table tr:hover {
+    @apply bg-gray-50;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .portal-card {
+        @apply mx-2 p-6;
+    }
+    
+    .dashboard-card {
+        @apply mb-4;
+    }
+    
+    .responsive-table {
+        @apply text-xs;
+    }
+    
+    .responsive-table th,
+    .responsive-table td {
+        @apply px-3 py-2;
+    }
+}

@@ -1,0 +1,4 @@
+# This directory stores Laravel's cached services and packages
+# It's automatically generated and should not be committed to version control
+*.php
+!.gitignore

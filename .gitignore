@@ -1,0 +1,61 @@
+# Laravel & PHP
+/vendor/
+node_modules/
+.env
+.env.*
+.phpunit.result.cache
+Homestead.yaml
+Homestead.json
+/.idea
+/.vscode
+/public/storage
+/storage/*.key
+/storage/app/public
+/storage/app/*.*
+/storage/framework/*
+/storage/logs/*
+/storage/debugbar/*
+/bootstrap/cache/*
+/composer.lock
+npm-debug.log
+yarn-error.log
+.DS_Store
+Thumbs.db
+
+# OS & Editor
+*.swp
+*.swo
+*.bak
+*.tmp
+*.log
+
+# Build & Assets
+/public/hot
+/public/build
+/public/mix-manifest.json
+
+# Docker & CI
+docker-compose.override.yml
+docker-compose.prod.yml
+.Dockerfile
+/.docker
+
+# Misc
+*.sqlite
+*.sqlite3
+*.seed
+*.zip
+*.tar.gz
+*.tgz
+
+# Ignore test coverage and reports
+/coverage
+/coverage.xml
+/.nyc_output
+/laravel-*.zip
+
+# Ignore local config
+/.env.local
+/.env.development
+/.env.production
+/.env.testing
