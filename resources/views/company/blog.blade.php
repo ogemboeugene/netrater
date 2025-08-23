@@ -1,6 +1,9 @@
-@extends('layouts.app')
-
-@section('title', 'Blog - NetRator')
+@extends('layouts.app')                    <div class="md:flex">
+                        <div class="md:w-1/2">
+                            <img src="https://via.placeholder.com/600x400/6366f1/ffffff?text=NetRator+Blog" 
+                                 alt="Featured Article" 
+                                 class="h-64 md:h-full w-full object-cover">
+                        </div>ion('title', 'Blog - NetRator')
 
 @section('content')
 <div class="min-h-screen bg-white dark:bg-slate-900 transition-colors duration-200">
@@ -86,11 +89,9 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Blog Post 1 -->
                 <article class="bg-white dark:bg-slate-800 rounded-lg shadow-lg overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl transition-shadow duration-200">
-                    <div class="h-48 bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center">
-                        <svg class="w-12 h-12 text-white opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                    </div>
+                    <img src="https://via.placeholder.com/400x300/10b981/ffffff?text=WiFi+Tips" 
+                         alt="WiFi Optimization Tips" 
+                         class="h-48 w-full object-cover">
                     <div class="p-6">
                         <div class="flex items-center mb-3">
                             <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-medium px-2 py-1 rounded">Tips & Guides</span>

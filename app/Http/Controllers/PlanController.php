@@ -516,7 +516,8 @@ class PlanController extends Controller
                 'price' => 50,
                 'description' => 'Perfect for quick browsing and social media',
                 'features' => ['Basic Speed', 'Limited Data', 'No Contract'],
-                'popular' => false
+                'popular' => false,
+                'is_featured' => false
             ],
             [
                 'id' => 'hourly-2',
@@ -527,7 +528,8 @@ class PlanController extends Controller
                 'price' => 90,
                 'description' => 'Great for short work sessions and streaming',
                 'features' => ['Good Speed', 'Moderate Data', 'No Contract'],
-                'popular' => false
+                'popular' => false,
+                'is_featured' => false
             ],
             [
                 'id' => 'daily',
@@ -538,7 +540,8 @@ class PlanController extends Controller
                 'price' => 200,
                 'description' => 'Ideal for daily internet needs',
                 'features' => ['Fast Speed', 'Good Data Allowance', 'Daily Reset'],
-                'popular' => true
+                'popular' => true,
+                'is_featured' => true
             ],
             [
                 'id' => 'hourly-12',
@@ -549,7 +552,8 @@ class PlanController extends Controller
                 'price' => 150,
                 'description' => 'Perfect for half-day work or entertainment',
                 'features' => ['High Speed', 'Extended Hours', 'Good Value'],
-                'popular' => false
+                'popular' => false,
+                'is_featured' => false
             ],
             [
                 'id' => 'weekly',
@@ -560,7 +564,8 @@ class PlanController extends Controller
                 'price' => 800,
                 'description' => 'Best value for regular users',
                 'features' => ['High Speed', 'Large Data Allowance', 'Priority Support'],
-                'popular' => true
+                'popular' => true,
+                'is_featured' => true
             ],
             [
                 'id' => 'monthly',
@@ -571,7 +576,8 @@ class PlanController extends Controller
                 'price' => 2500,
                 'description' => 'Ultimate package for power users',
                 'features' => ['Ultra-Fast Speed', 'Unlimited Data', '24/7 Support', 'Premium Features'],
-                'popular' => false
+                'popular' => false,
+                'is_featured' => false
             ]
         ];
     }
