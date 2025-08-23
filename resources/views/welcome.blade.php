@@ -5,8 +5,13 @@
 @section('content')
 <!-- Hero Section -->
 <div class="relative overflow-hidden">
-    <!-- Background Pattern -->
-    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-teal-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900"></div>
+    <!-- Background Pattern -->                    <div class="text-4xl font-bold text-slate-900 dark:t                      <div class="text-4xl font-bold text-slate-900 dark:text-white mb-2">
+                        KSH 15000<span class="text-lg font-normal text-slate-500 dark:text-slate-400">/month</span>
+                    </div>               <div class="text-4xl font-bold text-slate-900 dark:text-white mb-2">
+                        KSH 8000<span class="text-lg font-normal text-slate-500 dark:text-slate-400">/month</span>
+                    </div>-white mb-2">
+                        KSH 50<span class="text-lg font-normal text-slate-500 dark:text-slate-400">/hour</span>
+                    </div>   <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-teal-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900"></div>
     <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%2393c5fd" fill-opacity="0.1"%3E%3Ccircle cx="30" cy="30" r="1.5"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
     
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
@@ -22,7 +27,7 @@
 
             <!-- Main Heading -->
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white mb-6">
-                Welcome to
+                {{ __('app.welcome') }}
                 <span class="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
                     NetRator
                 </span>
@@ -30,7 +35,7 @@
 
             <!-- Subtitle -->
             <p class="text-xl sm:text-2xl text-slate-600 dark:text-slate-400 mb-8 max-w-3xl mx-auto leading-relaxed">
-                Professional WiFi billing and management system. Streamline your internet business with our comprehensive solution.
+                {{ __('app.subtitle') }}
             </p>
 
             <!-- CTA Buttons -->
@@ -39,7 +44,7 @@
                     <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
                     </svg>
-                    Access Portal
+                    {{ __('app.get_started') }}
                 </a>
                 <a href="{{ route('status') }}" class="inline-flex items-center px-8 py-4 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold rounded-xl border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all duration-200 shadow-lg hover:shadow-xl">
                     <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
@@ -222,7 +227,7 @@
                 <div class="text-center mb-6">
                     <h3 class="text-xl font-semibold text-slate-900 dark:text-white mb-2">Premium</h3>
                     <div class="text-4xl font-bold text-slate-900 dark:text-white mb-2">
-                        $15<span class="text-lg font-normal text-slate-500 dark:text-slate-400">/week</span>
+                        KSH 200<span class="text-lg font-normal text-slate-500 dark:text-slate-400">/day</span>
                     </div>
                     <p class="text-slate-600 dark:text-slate-400">Ideal for work and streaming</p>
                 </div>
@@ -256,7 +261,7 @@
                 <div class="text-center mb-6">
                     <h3 class="text-xl font-semibold text-slate-900 dark:text-white mb-2">Enterprise</h3>
                     <div class="text-4xl font-bold text-slate-900 dark:text-white mb-2">
-                        $50<span class="text-lg font-normal text-slate-500 dark:text-slate-400">/month</span>
+                        KSH 4000<span class="text-lg font-normal text-slate-500 dark:text-slate-400">/month</span>
                     </div>
                     <p class="text-slate-600 dark:text-slate-400">For businesses and heavy users</p>
                 </div>

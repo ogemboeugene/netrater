@@ -151,16 +151,11 @@
             <!-- Pricing -->
             <div class="mb-4">
                 <div class="text-3xl font-bold text-slate-900 dark:text-white">
-                    ${{ $plan->price }}
+                    KSH {{ number_format($plan->price) }}
                     <span class="text-lg font-normal text-slate-500 dark:text-slate-400">
-                        /{{ $plan->duration_type }}
+                        /{{ strtolower($plan->duration) }}
                     </span>
                 </div>
-                @if($plan->original_price && $plan->original_price > $plan->price)
-                <div class="text-sm text-slate-500 dark:text-slate-400 line-through">
-                    ${{ $plan->original_price }}
-                </div>
-                @endif
             </div>
 
             <!-- Plan Description -->
@@ -170,53 +165,35 @@
             <div class="space-y-3 mb-6">
                 <div class="flex items-center justify-between">
                     <span class="text-sm text-slate-600 dark:text-slate-400">Speed</span>
-                    <span class="text-sm font-medium text-slate-900 dark:text-white">{{ $plan->speed_limit }}Mbps</span>
+                    <span class="text-sm font-medium text-slate-900 dark:text-white">{{ $plan->speed }}</span>
                 </div>
                 
                 <div class="flex items-center justify-between">
                     <span class="text-sm text-slate-600 dark:text-slate-400">Data Limit</span>
-                    <span class="text-sm font-medium text-slate-900 dark:text-white">
-                        {{ $plan->data_limit ? $plan->data_limit . 'GB' : 'Unlimited' }}
-                    </span>
+                    <span class="text-sm font-medium text-slate-900 dark:text-white">{{ $plan->data_limit }}</span>
                 </div>
                 
                 <div class="flex items-center justify-between">
                     <span class="text-sm text-slate-600 dark:text-slate-400">Duration</span>
-                    <span class="text-sm font-medium text-slate-900 dark:text-white">{{ $plan->duration_value }} {{ $plan->duration_type }}</span>
+                    <span class="text-sm font-medium text-slate-900 dark:text-white">{{ $plan->duration }}</span>
                 </div>
-                
-                @if($plan->time_limit)
-                <div class="flex items-center justify-between">
-                    <span class="text-sm text-slate-600 dark:text-slate-400">Time Limit</span>
-                    <span class="text-sm font-medium text-slate-900 dark:text-white">{{ $plan->time_limit }}h</span>
-                </div>
-                @endif
             </div>
 
             <!-- Plan Status -->
             <div class="flex items-center justify-between mb-6">
                 <span class="text-sm text-slate-600 dark:text-slate-400">Status</span>
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $plan->is_active ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200' }}">
-                    {{ $plan->is_active ? 'Active' : 'Inactive' }}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                    Active
                 </span>
             </div>
 
             <!-- Action Button -->
-            @if($plan->is_active)
             <button 
                 onclick="selectPlan('{{ $plan->id }}')" 
                 class="w-full bg-gradient-to-r from-blue-600 to-teal-600 text-white font-medium py-3 px-4 rounded-lg hover:from-blue-700 hover:to-teal-700 transition-all duration-200 shadow-lg hover:shadow-xl group-hover:scale-105 transform"
             >
                 Select This Plan
             </button>
-            @else
-            <button 
-                disabled 
-                class="w-full bg-slate-300 dark:bg-slate-600 text-slate-500 dark:text-slate-400 font-medium py-3 px-4 rounded-lg cursor-not-allowed"
-            >
-                Unavailable
-            </button>
-            @endif
         </div>
         @endforeach
 
@@ -336,18 +313,15 @@
 
 <script>
     function selectPlan(planId) {
-        // Show confirmation modal
-        const modal = document.querySelector('[x-data*="open: false"]');
-        if (modal) {
-            modal.__x.$data.open = true;
-            modal.__x.$data.selectedPlan = planId;
-        }
+        // Redirect directly to plan selection page
+        window.location.href = `/plans/${planId}/select`;
     }
 
-    function proceedToPayment() {
-        // Redirect to payment page or handle payment flow
-        window.location.href = `/plans/checkout?plan=${selectedPlan}`;
+    function proceedToPayment(planId) {
+        // Redirect to plan selection page
+        window.location.href = `/plans/${planId}/select`;
     }
+</script>
 </script>
 
 <style>

@@ -74,26 +74,89 @@ Route::prefix('admin/plans')->name('plans.')->middleware('auth')->group(function
     Route::post('/{plan}/duplicate', [App\Http\Controllers\Admin\PlansController::class, 'duplicate'])->name('duplicate');
 });
 
-// Keep the old route for backward compatibility
-Route::get('/plans', [App\Http\Controllers\Admin\PlansController::class, 'index'])->name('plans.legacy');
+// Public plans route (for the welcome page)
+Route::get('/plans', [App\Http\Controllers\PlanController::class, 'index'])->name('plans.index');
+Route::get('/plans/{plan}', [App\Http\Controllers\PlanController::class, 'show'])->name('plans.show');
+Route::get('/plans/{plan}/select', [App\Http\Controllers\PlanController::class, 'selectPlan'])->name('plans.select');
+Route::post('/plans/purchase', [App\Http\Controllers\PlanController::class, 'purchase'])->name('plans.purchase');
 
-// Registration route
+// Payment result routes
+Route::get('/payment/success', [App\Http\Controllers\PaymentController::class, 'success'])->name('payment.success');
+Route::get('/payment/failed', [App\Http\Controllers\PaymentController::class, 'failure'])->name('payment.failed');
+Route::get('/payment/status', [App\Http\Controllers\PaymentController::class, 'status'])->name('payment.status');
+
+// Payment routes
+Route::get('/payment/{plan}', [App\Http\Controllers\PaymentController::class, 'create'])->name('payment.create');
+Route::post('/payment/initiate', [App\Http\Controllers\PaymentController::class, 'store'])->name('payment.store');
+Route::get('/payment/status/{payment}', [App\Http\Controllers\PaymentController::class, 'status'])->name('payment.status');
+Route::post('/payment/callback/mpesa', [App\Http\Controllers\PaymentController::class, 'mpesaCallback'])->name('payment.mpesa.callback');
+
+// Registration routes
 Route::get('/register', function () {
     return view('portal.register');
 })->name('register');
 
+Route::post('/register', [App\Http\Controllers\Auth\RegisterController::class, 'store'])->name('register.store');
+
 // Voucher routes
 Route::get('/vouchers', function () {
     return view('portal.vouchers');
-})->name('vouchers.index');
+})->name('portal.vouchers');
 
 Route::get('/help', function () {
     return view('portal.help');
-})->name('help');
+})->name('portal.help');
 
 Route::get('/network-status', function () {
     return view('portal.network-status');
-})->name('network.status');
+})->name('portal.network-status');
+
+// Company pages
+Route::get('/about', function () {
+    return view('company.about');
+})->name('company.about');
+
+Route::get('/contact', function () {
+    return view('company.contact');
+})->name('company.contact');
+
+Route::get('/careers', function () {
+    return view('company.careers');
+})->name('company.careers');
+
+Route::get('/partners', function () {
+    return view('company.partners');
+})->name('company.partners');
+
+Route::get('/blog', function () {
+    return view('company.blog');
+})->name('company.blog');
+
+// Legal pages
+Route::get('/privacy', function () {
+    return view('legal.privacy');
+})->name('legal.privacy');
+
+Route::get('/terms', function () {
+    return view('legal.terms');
+})->name('legal.terms');
+
+Route::get('/cookies', function () {
+    return view('legal.cookies');
+})->name('legal.cookies');
+
+// Support pages
+Route::get('/support', function () {
+    return view('support.portal');
+})->name('support.portal');
+
+Route::get('/system-status', function () {
+    return view('support.system-status');
+})->name('support.system-status');
+
+Route::get('/api-docs', function () {
+    return view('support.api-docs');
+})->name('support.api-docs');
 
 // Authentication Routes
 Route::get('/login', function () {
@@ -102,6 +165,11 @@ Route::get('/login', function () {
 Route::get('/admin/login', [App\Http\Controllers\Auth\LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/admin/login', [App\Http\Controllers\Auth\LoginController::class, 'login'])->name('login.post');
 Route::post('/admin/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout');
+
+// Language switching routes
+Route::get('/language/{locale}', [App\Http\Controllers\LanguageController::class, 'switch'])->name('language.switch');
+Route::get('/api/language/current', [App\Http\Controllers\LanguageController::class, 'current'])->name('language.current');
+Route::get('/api/language/supported', [App\Http\Controllers\LanguageController::class, 'supported'])->name('language.supported');
 
 Route::get('/admin/dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
 

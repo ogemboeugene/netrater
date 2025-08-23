@@ -11,12 +11,72 @@ class PlansController extends Controller
 {
     public function index()
     {
-        $plans = Plan::orderBy('created_at', 'desc')->paginate(10);
-        
-        return view('admin.plans.index', compact('plans'));
-    }
+        // For now, return static plans with Kenyan pricing until database is connected
+        $plans = collect([
+            (object) [
+                'id' => 1,
+                'name' => '1 Hour Basic',
+                'description' => 'Perfect for quick browsing and messaging',
+                'price' => 50,
+                'duration_minutes' => 60,
+                'data_limit_mb' => 500,
+                'speed_limit_kbps' => 1024,
+                'created_at' => now(),
+            ],
+            (object) [
+                'id' => 2,
+                'name' => '2 Hours Standard',
+                'description' => 'Great for social media and light streaming',
+                'price' => 90,
+                'duration_minutes' => 120,
+                'data_limit_mb' => 1024,
+                'speed_limit_kbps' => 2048,
+                'created_at' => now(),
+            ],
+            (object) [
+                'id' => 3,
+                'name' => '12 Hours Daily',
+                'description' => 'All-day browsing and productivity',
+                'price' => 200,
+                'duration_minutes' => 720,
+                'data_limit_mb' => 5120,
+                'speed_limit_kbps' => 5120,
+                'created_at' => now(),
+            ],
+            (object) [
+                'id' => 4,
+                'name' => '24 Hours Premium',
+                'description' => 'Full day unlimited access',
+                'price' => 350,
+                'duration_minutes' => 1440,
+                'data_limit_mb' => null,
+                'speed_limit_kbps' => 10240,
+                'created_at' => now(),
+            ],
+            (object) [
+                'id' => 5,
+                'name' => '7 Days Weekly',
+                'description' => 'One week of unlimited internet',
+                'price' => 1500,
+                'duration_minutes' => 10080,
+                'data_limit_mb' => null,
+                'speed_limit_kbps' => 10240,
+                'created_at' => now(),
+            ],
+            (object) [
+                'id' => 6,
+                'name' => '30 Days Monthly',
+                'description' => 'One month of high-speed internet',
+                'price' => 4000,
+                'duration_minutes' => 43200,
+                'data_limit_mb' => null,
+                'speed_limit_kbps' => 20480,
+                'created_at' => now(),
+            ]
+        ]);
 
-    public function create()
+        return view('admin.plans.index', compact('plans'));
+    }    public function create()
     {
         return view('admin.plans.create');
     }
