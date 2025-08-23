@@ -5,7 +5,7 @@
 @section('content')
 <div class="min-h-screen bg-white dark:bg-slate-900 transition-colors duration-200">
     <!-- Hero Section -->
-    <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white py-20">
+    <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white py-12 md:py-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
                 <h1 class="text-4xl md:text-6xl font-bold mb-6">Contact Us</h1>
@@ -17,7 +17,7 @@
     </div>
 
     <!-- Contact Information & Form -->
-    <div class="py-16">
+    <div class="py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <!-- Contact Information -->
@@ -165,7 +165,7 @@
     </div>
 
     <!-- Map Section -->
-    <div class="bg-slate-50 dark:bg-slate-800 py-16">
+    <div class="bg-slate-50 dark:bg-slate-800 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-8">
                 <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Find Our Office</h2>
@@ -187,7 +187,7 @@
     </div>
 
     <!-- FAQ Section -->
-    <div class="py-16">
+    <div class="py-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
                 <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>

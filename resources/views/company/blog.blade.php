@@ -8,7 +8,7 @@
 @section('content')
 <div class="min-h-screen bg-white dark:bg-slate-900 transition-colors duration-200">
     <!-- Hero Section -->
-    <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white py-20">
+    <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white py-12 md:py-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
                 <h1 class="text-4xl md:text-6xl font-bold mb-6">NetRator Blog</h1>

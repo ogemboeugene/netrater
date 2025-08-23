@@ -59,7 +59,7 @@
     @endif
     
     <!-- Main Content -->
-    <main class="@if(!request()->routeIs('auth.*') && !request()->routeIs('portal.*')) min-h-screen pt-16 @else min-h-screen @endif">
+    <main class="@if(!request()->routeIs('auth.*') && !request()->routeIs('portal.*')) min-h-screen pt-12 @else min-h-screen @endif">
         <!-- Flash Messages -->
         @if(session('success'))
             <div x-data="{ show: true }" x-show="show" x-transition

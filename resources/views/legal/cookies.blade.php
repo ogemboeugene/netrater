@@ -5,7 +5,7 @@
 @section('content')
 <div class="min-h-screen bg-white dark:bg-slate-900 transition-colors duration-200">
     <!-- Hero Section -->
-    <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white py-20">
+    <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white py-12 md:py-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
                 <h1 class="text-4xl md:text-6xl font-bold mb-6">Cookie Policy</h1>
@@ -17,7 +17,7 @@
     </div>
 
     <!-- Content -->
-    <div class="py-16">
+    <div class="py-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-8 border border-slate-200 dark:border-slate-700">
                 <div class="text-sm text-slate-500 dark:text-slate-400 mb-6">
