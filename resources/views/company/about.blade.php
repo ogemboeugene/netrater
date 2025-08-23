@@ -156,29 +156,29 @@
     <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-12 md:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-8 md:mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4">Our Impact</h2>
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Our Impact</h2>
                 <p class="text-lg text-indigo-100">Making a difference across Kenya</p>
             </div>
             
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-                <div class="text-center bg-white/10 backdrop-blur rounded-xl p-4 md:p-6">
-                    <div class="text-2xl md:text-4xl font-bold mb-2">50,000+</div>
-                    <div class="text-indigo-200 text-sm md:text-base">Active Users</div>
+                <div class="text-center bg-white/20 dark:bg-white/10 backdrop-blur rounded-xl p-4 md:p-6">
+                    <div class="text-2xl md:text-4xl font-bold text-indigo-900 dark:text-white mb-2">50,000+</div>
+                    <div class="text-indigo-700 dark:text-indigo-200 text-sm md:text-base">Active Users</div>
                 </div>
                 
-                <div class="text-center bg-white/10 backdrop-blur rounded-xl p-4 md:p-6">
-                    <div class="text-2xl md:text-4xl font-bold mb-2">15</div>
-                    <div class="text-indigo-200 text-sm md:text-base">Counties Served</div>
+                <div class="text-center bg-white/20 dark:bg-white/10 backdrop-blur rounded-xl p-4 md:p-6">
+                    <div class="text-2xl md:text-4xl font-bold text-indigo-900 dark:text-white mb-2">15</div>
+                    <div class="text-indigo-700 dark:text-indigo-200 text-sm md:text-base">Counties Served</div>
                 </div>
                 
-                <div class="text-center bg-white/10 backdrop-blur rounded-xl p-4 md:p-6">
-                    <div class="text-2xl md:text-4xl font-bold mb-2">99.9%</div>
-                    <div class="text-indigo-200 text-sm md:text-base">Uptime</div>
+                <div class="text-center bg-white/20 dark:bg-white/10 backdrop-blur rounded-xl p-4 md:p-6">
+                    <div class="text-2xl md:text-4xl font-bold text-indigo-900 dark:text-white mb-2">99.9%</div>
+                    <div class="text-indigo-700 dark:text-indigo-200 text-sm md:text-base">Uptime</div>
                 </div>
                 
-                <div class="text-center bg-white/10 backdrop-blur rounded-xl p-4 md:p-6">
-                    <div class="text-2xl md:text-4xl font-bold mb-2">24/7</div>
-                    <div class="text-indigo-200 text-sm md:text-base">Support</div>
+                <div class="text-center bg-white/20 dark:bg-white/10 backdrop-blur rounded-xl p-4 md:p-6">
+                    <div class="text-2xl md:text-4xl font-bold text-indigo-900 dark:text-white mb-2">24/7</div>
+                    <div class="text-indigo-700 dark:text-indigo-200 text-sm md:text-base">Support</div>
                 </div>
             </div>
         </div>
