@@ -279,11 +279,11 @@
             <p class="text-xl text-slate-600 dark:text-slate-300 mb-8">
                 We're always looking for talented individuals. Send us your resume and we'll keep you in mind for future opportunities.
             </p>
-            <div class="space-x-4">
-                <a href="mailto:careers@netratorke.com" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-200 inline-block">
+            <div class="flex flex-col sm:flex-row gap-4 sm:space-x-4 justify-center">
+                <a href="mailto:careers@netratorke.com" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-200 text-center">
                     Send Resume
                 </a>
-                <a href="{{ route('contact') }}" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 px-8 py-3 rounded-lg font-semibold transition-colors duration-200 inline-block">
+                <a href="{{ route('company.contact') }}" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 px-8 py-3 rounded-lg font-semibold transition-colors duration-200 text-center">
                     Contact HR
                 </a>
             </div>

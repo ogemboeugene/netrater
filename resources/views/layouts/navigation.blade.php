@@ -2,7 +2,13 @@
 <nav x-data="{ open: false, profileOpen: false }" class="bg-white dark:bg-slate-800 shadow-lg border-b border-slate-200 dark:border-slate-700 fixed w-full top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
-            <!-- Logo and Brand -->
+            <!--    .mobile-nav-link {
+        @apply flex items-center px-4 py-3 text-base font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-all duration-200;
+    }
+    
+    .mobile-nav-link-active {
+        @apply text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/50;
+    }nd Brand -->
             <div class="flex items-center">
                 <div class="flex-shrink-0 flex items-center">
                     <!-- Mobile menu button -->
@@ -162,44 +168,146 @@
         </div>
     </div>
 
-    <!-- Mobile Navigation Menu -->
-    <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95" class="lg:hidden bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700">
-        <div class="px-4 pt-2 pb-4 space-y-1">
-            @auth
-                @if(auth()->user()->hasRole(['admin', 'operator']))
-                    <a href="{{ route('admin.dashboard') }}" class="mobile-nav-link {{ request()->routeIs('admin.dashboard') ? 'mobile-nav-link-active' : '' }}">
-                        Dashboard
-                    </a>
-                    <a href="{{ route('admin.plans.index') }}" class="mobile-nav-link {{ request()->routeIs('admin.plans.*') ? 'mobile-nav-link-active' : '' }}">
-                        Plans
-                    </a>
-                    <a href="{{ route('admin.vouchers.index') }}" class="mobile-nav-link {{ request()->routeIs('admin.vouchers.*') ? 'mobile-nav-link-active' : '' }}">
-                        Vouchers
-                    </a>
-                    <a href="{{ route('admin.payments.index') }}" class="mobile-nav-link {{ request()->routeIs('admin.payments.*') ? 'mobile-nav-link-active' : '' }}">
-                        Payments
-                    </a>
-                    <a href="{{ route('admin.sessions.index') }}" class="mobile-nav-link {{ request()->routeIs('admin.sessions.*') ? 'mobile-nav-link-active' : '' }}">
-                        Sessions
-                    </a>
-                    <a href="{{ route('admin.reports.index') }}" class="mobile-nav-link {{ request()->routeIs('admin.reports.*') ? 'mobile-nav-link-active' : '' }}">
-                        Reports
-                    </a>
+    <!-- Mobile Navigation Menu with Left Slide Animation -->
+    <div x-show="open" class="lg:hidden fixed inset-0 top-16 z-50" x-transition:enter="duration-300 ease-out" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="duration-200 ease-in" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+        <!-- Backdrop -->
+        <div @click="open = false" class="fixed inset-0 bg-black bg-opacity-50"></div>
+        
+        <!-- Menu panel sliding from left -->
+        <div class="relative bg-white dark:bg-slate-800 w-80 h-full shadow-xl border-r border-slate-200 dark:border-slate-700" x-transition:enter="duration-300 ease-out" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="duration-200 ease-in" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full">
+            <div class="px-6 pt-6 pb-4 space-y-3 h-full overflow-y-auto">
+                <!-- Close button -->
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-lg font-semibold text-slate-900 dark:text-white">Menu</span>
+                    <button @click="open = false" class="p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                @auth
+                    @if(auth()->user()->hasRole(['admin', 'operator']))
+                        <a href="{{ route('admin.dashboard') }}" class="mobile-nav-link {{ request()->routeIs('admin.dashboard') ? 'mobile-nav-link-active' : '' }}">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                            Dashboard
+                        </a>
+                        <a href="{{ route('admin.plans.index') }}" class="mobile-nav-link {{ request()->routeIs('admin.plans.*') ? 'mobile-nav-link-active' : '' }}">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"/>
+                            </svg>
+                            Plans
+                        </a>
+                        <a href="{{ route('admin.vouchers.index') }}" class="mobile-nav-link {{ request()->routeIs('admin.vouchers.*') ? 'mobile-nav-link-active' : '' }}">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5 5a3 3 0 015-2.236A3 3 0 0114.83 6H16a2 2 0 110 4h-5V9a1 1 0 10-2 0v1H4a2 2 0 110-4h1.17C5.06 5.687 5 5.35 5 5zm4 1V5a1 1 0 10-1 1h1zm3 0a1 1 0 10-1-1v1h1z" clip-rule="evenodd"/>
+                                <path d="M9 11H3v5a2 2 0 002 2h4v-7zM11 18h4a2 2 0 002-2v-5h-6v7z"/>
+                            </svg>
+                            Vouchers
+                        </a>
+                        <a href="{{ route('admin.payments.index') }}" class="mobile-nav-link {{ request()->routeIs('admin.payments.*') ? 'mobile-nav-link-active' : '' }}">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"/>
+                            </svg>
+                            Payments
+                        </a>
+                        <a href="{{ route('admin.sessions.index') }}" class="mobile-nav-link {{ request()->routeIs('admin.sessions.*') ? 'mobile-nav-link-active' : '' }}">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 01-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z" clip-rule="evenodd"/>
+                            </svg>
+                            Sessions
+                        </a>
+                        <a href="{{ route('admin.reports.index') }}" class="mobile-nav-link {{ request()->routeIs('admin.reports.*') ? 'mobile-nav-link-active' : '' }}">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+                            </svg>
+                            Reports
+                        </a>
+                        
+                        <div class="border-t border-slate-200 dark:border-slate-600 my-4"></div>
+                        
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="mobile-nav-link w-full text-left text-red-600 dark:text-red-400">
+                                <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd"/>
+                                </svg>
+                                Sign Out
+                            </button>
+                        </form>
+                    @else
+                        <a href="{{ route('user.dashboard') }}" class="mobile-nav-link {{ request()->routeIs('user.dashboard') ? 'mobile-nav-link-active' : '' }}">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                            Dashboard
+                        </a>
+                        <a href="{{ route('plans.index') }}" class="mobile-nav-link {{ request()->routeIs('plans.*') ? 'mobile-nav-link-active' : '' }}">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"/>
+                            </svg>
+                            Plans
+                        </a>
+                        <a href="{{ route('payments.history') }}" class="mobile-nav-link {{ request()->routeIs('payments.*') ? 'mobile-nav-link-active' : '' }}">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"/>
+                            </svg>
+                            Payments
+                        </a>
+                        <a href="{{ route('vouchers.index') }}" class="mobile-nav-link {{ request()->routeIs('vouchers.*') ? 'mobile-nav-link-active' : '' }}">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5 5a3 3 0 015-2.236A3 3 0 0114.83 6H16a2 2 0 110 4h-5V9a1 1 0 10-2 0v1H4a2 2 0 110-4h1.17C5.06 5.687 5 5.35 5 5zm4 1V5a1 1 0 10-1 1h1zm3 0a1 1 0 10-1-1v1h1z" clip-rule="evenodd"/>
+                                <path d="M9 11H3v5a2 2 0 002 2h4v-7zM11 18h4a2 2 0 002-2v-5h-6v7z"/>
+                            </svg>
+                            Vouchers
+                        </a>
+                    @endif
                 @else
-                    <a href="{{ route('user.dashboard') }}" class="mobile-nav-link {{ request()->routeIs('user.dashboard') ? 'mobile-nav-link-active' : '' }}">
-                        Dashboard
+                    <!-- Guest Mobile Menu -->
+                    <a href="{{ route('home') }}" class="mobile-nav-link">
+                        <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-9 9a1 1 0 001.414 1.414L3 11.414V18a1 1 0 001 1h3a1 1 0 001-1v-3a1 1 0 011-1h2a1 1 0 011 1v3a1 1 0 001 1h3a1 1 0 001-1v-6.586l1.293 1.293a1 1 0 001.414-1.414l-9-9z"/>
+                        </svg>
+                        Home
                     </a>
-                    <a href="{{ route('plans.index') }}" class="mobile-nav-link {{ request()->routeIs('plans.*') ? 'mobile-nav-link-active' : '' }}">
+                    <a href="{{ route('plans.index') }}" class="mobile-nav-link">
+                        <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"/>
+                        </svg>
                         Plans
                     </a>
-                    <a href="{{ route('payments.history') }}" class="mobile-nav-link {{ request()->routeIs('payments.*') ? 'mobile-nav-link-active' : '' }}">
-                        Payments
+                    <a href="{{ route('company.about') }}" class="mobile-nav-link">
+                        <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                        </svg>
+                        About
                     </a>
-                    <a href="{{ route('vouchers.index') }}" class="mobile-nav-link {{ request()->routeIs('vouchers.*') ? 'mobile-nav-link-active' : '' }}">
-                        Vouchers
+                    <a href="{{ route('company.contact') }}" class="mobile-nav-link">
+                        <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                        </svg>
+                        Contact
                     </a>
-                @endif
-            @endauth
+                    
+                    <div class="border-t border-slate-200 dark:border-slate-600 my-4"></div>
+                    
+                    <a href="{{ route('login') }}" class="mobile-nav-link">
+                        <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 3a1 1 0 011 1v12a1 1 0 11-2 0V4a1 1 0 011-1zm7.707 3.293a1 1 0 010 1.414L9.414 9H17a1 1 0 110 2H9.414l1.293 1.293a1 1 0 01-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        Sign In
+                    </a>
+                    <a href="{{ route('register') }}" class="mobile-nav-link bg-gradient-to-r from-blue-600 to-teal-600 text-white rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z"/>
+                        </svg>
+                        Get Started
+                    </a>
+                @endauth
+            </div>
         </div>
     </div>
 </nav>

@@ -159,11 +159,11 @@
             <p class="text-xl text-slate-600 dark:text-slate-300 mb-8">
                 Join thousands of satisfied customers who trust NetRator for their internet needs.
             </p>
-            <div class="space-x-4">
-                <a href="{{ route('plans.index') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-200 inline-block">
+            <div class="flex flex-col sm:flex-row gap-4 sm:space-x-4 justify-center">
+                <a href="{{ route('plans.index') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-200 text-center">
                     View Plans
                 </a>
-                <a href="{{ route('contact') }}" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 px-8 py-3 rounded-lg font-semibold transition-colors duration-200 inline-block">
+                <a href="{{ route('company.contact') }}" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 px-8 py-3 rounded-lg font-semibold transition-colors duration-200 text-center">
                     Contact Us
                 </a>
             </div>
