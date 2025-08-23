@@ -286,7 +286,7 @@
                 <a href="mailto:partnerships@netratorke.com" class="bg-white text-indigo-600 hover:bg-indigo-50 px-8 py-3 rounded-lg font-semibold transition-colors duration-200 inline-block">
                     Get in Touch
                 </a>
-                <a href="{{ route('contact') }}" class="border border-white text-white hover:bg-white hover:text-indigo-600 px-8 py-3 rounded-lg font-semibold transition-colors duration-200 inline-block">
+                <a href="{{ route('company.contact') }}" class="border border-white text-white hover:bg-white hover:text-indigo-600 px-8 py-3 rounded-lg font-semibold transition-colors duration-200 inline-block">
                     Contact Us
                 </a>
             </div>

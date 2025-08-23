@@ -5,7 +5,9 @@
 @section('content')
 <div class="min-h-screen bg-white dark:bg-slate-900 transition-colors duration-200">
     <!-- Hero Section -->
-    <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-50                <a href="{{ route('company.contact') }}" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 px-8 py-3 rounded-lg font-semibold transition-colors duration-200 inline-block">
+    <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-50                  <a href="{{ route('company.contact') }}" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 px-8 py-3 rounded-lg font-semibold transition-colors duration-200 inline-block">
+                    Contact HR
+                </a>           <a href="{{ route('company.contact') }}" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 px-8 py-3 rounded-lg font-semibold transition-colors duration-200 inline-block">
                     Contact HR
                 </a>ext-white py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
